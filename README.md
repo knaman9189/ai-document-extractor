@@ -40,23 +40,18 @@ The 8 samples cover UK, US, German and Australian invoices, with GBP, USD, EUR (
 
 ## How it works
 
-```
-document (.txt / .pdf)
-   │
-   ▼
-extract ── offline rules (default, free)  or  any LLM in JSON mode
-   │
-   ▼
-validate
-   ├─ schema: required fields, types, ISO currency, positive quantities
-   └─ business rules: qty × price = amount, line items = subtotal,
-                      subtotal + tax = total, due date ≥ invoice date
-   │      └─ fails? → re-prompt the LLM with the exact errors (self-repair, up to N times)
-   ▼
-ground: is every extracted value actually present in the document?
-   │      └─ not found → flagged as a possible hallucination
-   ▼
-route → approved  |  review queue (with reasons)  |  failed
+```mermaid
+flowchart TD
+    D[Invoice .txt / .pdf] --> E[Extract<br/>offline rules or any LLM in JSON mode]
+    E --> V{Validate<br/>schema + business rules}
+    V -- errors --> R[Re-prompt with the exact errors<br/>self-repair, up to N times]
+    R --> E
+    V -- ok --> G{Grounding<br/>is every value in the document?}
+    G -- missing values --> Q[Review queue<br/>with reasons]
+    G -- all found --> U{Duplicate in batch?<br/>same vendor + invoice no.}
+    U -- yes --> Q
+    U -- no --> A[Approved JSON]
+    V -- still failing --> F[Failed]
 ```
 
 **What makes it production-minded:**
