@@ -49,7 +49,11 @@ def load_text(path: Path) -> str:
         except ImportError as e:  # optional dependency
             raise RuntimeError("PDF support needs `pip install pypdf`") from e
         return "\n".join(page.extract_text() or "" for page in PdfReader(str(path)).pages)
-    return path.read_text(encoding="utf-8")
+    raw = path.read_bytes()
+    try:
+        return raw.decode("utf-8-sig")  # also strips a BOM from Windows exports
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")  # common for older accounting exports
 
 
 # ---------- grounding: is each value actually in the document? ----------

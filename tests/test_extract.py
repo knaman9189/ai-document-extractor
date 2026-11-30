@@ -132,3 +132,11 @@ def test_duplicate_invoice_in_batch_goes_to_review(tmp_path):
     a, b = Pipeline().process_dir(tmp_path)
     assert a.status == "approved"
     assert b.status == "review" and "possible duplicate of a.txt" in b.issues[-1]
+
+
+def test_load_text_handles_bom_and_windows_encoding(tmp_path):
+    from docextract.pipeline import load_text
+    (tmp_path / "a.txt").write_bytes(b"\xef\xbb\xbfInvoice INV-1")
+    (tmp_path / "b.txt").write_bytes(b"Invoice from Caf\xe9 M\xfcller")
+    assert load_text(tmp_path / "a.txt") == "Invoice INV-1"
+    assert load_text(tmp_path / "b.txt") == "Invoice from Café Müller"
