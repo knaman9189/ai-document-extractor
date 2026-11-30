@@ -1,0 +1,12 @@
+Brightline Design Studio
+Invoice # BDS-7781
+Date of issue: 14/09/2026
+Payment due: 14/10/2026
+Billed to: Quanta Robotics Inc.
+
+Brand identity package          1     $3,200.00      $3,200.00
+Landing page design             2     $750.00        $1,500.00
+
+Subtotal $4,700.00
+Sales tax $0.00
+Total $4,700.00

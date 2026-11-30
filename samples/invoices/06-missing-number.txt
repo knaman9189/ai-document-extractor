@@ -1,0 +1,8 @@
+Freelance Translation Services
+Date: 2026-11-10
+Bill To: Helio Travel Ltd
+Currency: EUR
+
+Translation EN to DE            3200  0,08           256,00
+
+Total: 256,00

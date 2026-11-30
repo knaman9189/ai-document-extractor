@@ -1,0 +1,12 @@
+Northstar Data Inc
+Invoice No: NS-901
+Invoice Date: 2026-11-20
+Due Date: 2026-11-05
+Bill To: Cedar Retail Corp
+Currency: USD
+
+Data pipeline audit             1     $2,400.00      $2,400.00
+
+Subtotal: $2,400.00
+Tax: $0.00
+Total: $2,400.00

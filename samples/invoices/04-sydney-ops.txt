@@ -1,0 +1,14 @@
+Harbour Ops Pty Ltd
+Tax Invoice
+Reference: HO-2026-118
+Issued: 5 November 2026
+Due: 19 November 2026
+Client: Kiwi Freight Co
+Currency: AUD
+
+On-call support retainer        1     A$2,000.00     A$2,000.00
+Incident review                 2     A$300.00       A$600.00
+
+Subtotal: A$2,600.00
+GST (10%): A$260.00
+Total: A$2,860.00

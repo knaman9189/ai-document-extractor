@@ -1,0 +1,18 @@
+Acme Cloud Services Ltd
+221 King Street, London, UK
+
+INVOICE
+Invoice No: INV-2026-0412
+Invoice Date: 2026-10-01
+Due Date: 2026-10-31
+Bill To: Northwind Analytics Ltd
+Currency: GBP
+
+Description                     Qty   Unit Price     Amount
+Managed Postgres (Pro)          1     £450.00        £450.00
+Vector storage add-on           3     £40.00         £120.00
+Support hours                   5     £85.00         £425.00
+
+Subtotal: £995.00
+VAT (20%): £199.00
+Total Due: £1,194.00

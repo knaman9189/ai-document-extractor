@@ -1,0 +1,74 @@
+{
+  "01-acme-cloud": {
+    "status": "approved",
+    "invoice_number": "INV-2026-0412",
+    "invoice_date": "2026-10-01",
+    "due_date": "2026-10-31",
+    "vendor_name": "Acme Cloud Services Ltd",
+    "currency": "GBP",
+    "subtotal": "995.00",
+    "tax": "199.00",
+    "total": "1194.00",
+    "line_items": 3
+  },
+  "02-brightline": {
+    "status": "approved",
+    "invoice_number": "BDS-7781",
+    "invoice_date": "2026-09-14",
+    "due_date": "2026-10-14",
+    "vendor_name": "Brightline Design Studio",
+    "currency": "USD",
+    "subtotal": "4700.00",
+    "tax": "0.00",
+    "total": "4700.00",
+    "line_items": 2
+  },
+  "03-kappa-gmbh": {
+    "status": "approved",
+    "invoice_number": "KH-55190",
+    "invoice_date": "2026-11-03",
+    "due_date": "2026-11-17",
+    "vendor_name": "Kappa Hosting GmbH",
+    "currency": "EUR",
+    "subtotal": "372.00",
+    "tax": "70.68",
+    "total": "442.68",
+    "line_items": 2
+  },
+  "04-sydney-ops": {
+    "status": "approved",
+    "invoice_number": "HO-2026-118",
+    "invoice_date": "2026-11-05",
+    "due_date": "2026-11-19",
+    "vendor_name": "Harbour Ops Pty Ltd",
+    "currency": "AUD",
+    "subtotal": "2600.00",
+    "tax": "260.00",
+    "total": "2860.00",
+    "line_items": 2
+  },
+  "05-mismatch": {
+    "status": "review",
+    "reason": "subtotal + tax != total"
+  },
+  "06-missing-number": {
+    "status": "failed_or_review",
+    "reason": "no invoice number"
+  },
+  "07-due-before-issue": {
+    "status": "review",
+    "reason": "due date before invoice date"
+  },
+  "08-saas-monthly": {
+    "status": "approved",
+    "invoice_number": "STK-000981",
+    "invoice_date": "2026-11-01",
+    "due_date": "2026-11-15",
+    "vendor_name": "Stackly Inc",
+    "currency": "USD",
+    "subtotal": "320.00",
+    "tax": "28.80",
+    "total": "348.80",
+    "line_items": 2
+  }
+}

@@ -1,0 +1,13 @@
+Stackly Inc
+Invoice No: STK-000981
+Invoice Date: Nov 1, 2026
+Due Date: Nov 15, 2026
+Bill To: Brightwave Media
+Currency: USD
+
+Team plan seats                 12    $25.00         $300.00
+Extra API calls (per 1k)        40    $0.50          $20.00
+
+Subtotal: $320.00
+Tax: $28.80
+Total: $348.80
