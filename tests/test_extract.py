@@ -123,3 +123,12 @@ def test_eval_cli(capsys):
     out = capsys.readouterr().out
     assert "Routing accuracy:            8/8" in out
     assert "Bad documents auto-approved: 0" in out
+
+
+def test_duplicate_invoice_in_batch_goes_to_review(tmp_path):
+    src = (SAMPLES / "01-acme-cloud.txt").read_text()
+    (tmp_path / "a.txt").write_text(src)
+    (tmp_path / "b.txt").write_text(src + "\n")  # resent copy, slightly different bytes
+    a, b = Pipeline().process_dir(tmp_path)
+    assert a.status == "approved"
+    assert b.status == "review" and "possible duplicate of a.txt" in b.issues[-1]

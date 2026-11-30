@@ -167,7 +167,23 @@ class Pipeline:
 
     def process_dir(self, folder: Path, patterns: tuple[str, ...] = ("*.txt", "*.pdf")) -> list[Result]:
         files = sorted(p for pat in patterns for p in folder.glob(pat))
-        return [self.process_file(p) for p in files]
+        return flag_duplicates([self.process_file(p) for p in files])
+
+
+def flag_duplicates(results: list[Result]) -> list[Result]:
+    """The same invoice often arrives twice (email + upload, or a resent PDF).
+    Paying it twice is a classic AP error, so duplicates by vendor + invoice number go to review."""
+    seen: dict[tuple[str, str], str] = {}
+    for r in results:
+        if not r.data or not r.data.get("invoice_number"):
+            continue
+        key = (str(r.data.get("vendor_name", "")).strip().lower(), str(r.data["invoice_number"]).strip().upper())
+        if key in seen:
+            r.status = "review"
+            r.issues.append(f"possible duplicate of {seen[key]} (same vendor and invoice number)")
+        else:
+            seen[key] = r.source
+    return results
 
 
 def raw_has_any(raw: Any) -> bool:
